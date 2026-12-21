@@ -6,6 +6,7 @@
 !/README.md
 !/LICENSE
 !/pyproject.toml
+!/environment.yml
 !/polypus_qquantlib/
 
 # Scripts de validación contra el original (myQLM): no se publican

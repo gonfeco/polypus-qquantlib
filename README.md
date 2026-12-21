@@ -47,17 +47,68 @@ behaviour for the stochastic algorithms).
 * **Bug fixes**: several issues of the original were fixed. They are documented in
   the docstring of each module and in the notebooks.
 
-## Installation
+## Python environment
 
-Python 3.10 to 3.13. From the root of this repository:
+### Requirements
+
+* **Python 3.10 to 3.13**: the versions for which Polypus publishes wheels.
+  Development and validation were done with Python 3.12.
+* **Polypus**: published on PyPI as `polypus-quantum` and imported as `polypus`
+  (the name `polypus` on PyPI belongs to an unrelated project). It installs
+  `qiskit` and `qiskit-aer` as its own dependencies. Wheels exist for Linux
+  (x86_64, aarch64), macOS on Apple Silicon and Windows (x86_64); on other
+  platforms pip builds it from source, which needs Rust 1.85 or newer.
+* **Package dependencies**: `numpy`, `scipy` and `pandas` (installed
+  automatically). Optional extras: `notebooks` (`matplotlib`, `ipykernel`) and
+  `test` (`pytest`).
+* **myQLM is not needed**.
+
+### Tested environment
+
+All the tests pass and all the notebooks run with:
+
+| Package | Version |
+|---|---|
+| Python | 3.12 |
+| polypus-quantum | 0.8.0 |
+| qiskit / qiskit-aer | 2.6 / 0.17 |
+| numpy | 2.5 |
+| scipy | 1.18 |
+| pandas | 3.1 |
+| matplotlib | 3.11 |
+| pytest | 9.2 |
+
+### Installation with conda
+
+From the root of this repository:
 
 ```bash
-pip install -e .                 # package + dependencies (polypus-quantum, numpy, scipy, pandas)
-pip install -e ".[notebooks]"    # + matplotlib and ipykernel, to run the notebooks
-pip install -e ".[test]"         # + pytest
+conda create -n polypus-qquantlib python=3.12 pip
+conda activate polypus-qquantlib
+pip install -e ".[notebooks,test]"
 ```
 
-Polypus is published on PyPI as `polypus-quantum` and is imported as `polypus`.
+### Installation with venv
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[notebooks,test]"
+```
+
+`pip install -e .` installs only the package and its required dependencies.
+
+### Running the notebooks
+
+The `notebooks` extra installs the kernel, not Jupyter itself. Either install
+Jupyter in the same environment (`pip install jupyterlab`) or, if you already
+have Jupyter in another environment, register this one as a kernel:
+
+```bash
+python -m ipykernel install --user --name polypus-qquantlib --display-name "Python (polypus-qquantlib)"
+```
+
+and select that kernel when opening the notebooks.
 
 ## Quick example
 

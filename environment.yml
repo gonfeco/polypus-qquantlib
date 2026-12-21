@@ -1,0 +1,16 @@
+# Conda environment for polypus_qquantlib.
+#
+#   conda env create -f environment.yml
+#   conda activate polypus-qquantlib
+#
+# Run it from the root of the repository: the package is installed in editable
+# mode with pip, and its dependencies are taken from pyproject.toml (they are not
+# repeated here). Tested with Python 3.12 (see "Python environment" in README.md).
+name: polypus-qquantlib
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -e .[notebooks,test]
