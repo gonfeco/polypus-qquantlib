@@ -80,7 +80,15 @@ All the tests pass and all the notebooks run with:
 
 ### Installation with conda
 
-From the root of this repository:
+From the root of this repository, with the provided `environment.yml`
+(Python 3.12 + the package in editable mode with the `notebooks` and `test` extras):
+
+```bash
+conda env create -f environment.yml
+conda activate polypus-qquantlib
+```
+
+or step by step:
 
 ```bash
 conda create -n polypus-qquantlib python=3.12 pip
