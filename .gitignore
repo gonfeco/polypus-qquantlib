@@ -1,0 +1,23 @@
+# Este directorio de trabajo contiene más cosas de las que van al repositorio
+# (el original QQuantLib, el código fuente de Polypus, material interno...).
+# Por eso se ignora todo y solo se incluye explícitamente lo que se publica.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/pyproject.toml
+!/polypus_qquantlib/
+
+# Scripts de validación contra el original (myQLM): no se publican
+/polypus_qquantlib/validation/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
