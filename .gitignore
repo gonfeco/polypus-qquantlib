@@ -5,7 +5,7 @@
 !/.gitignore
 !/README.md
 !/LICENSE
-!/pyproject.toml
+!/requirements.txt
 !/environment.yml
 !/polypus_qquantlib/
 

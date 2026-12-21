@@ -49,6 +49,10 @@ behaviour for the stochastic algorithms).
 
 ## Python environment
 
+`polypus_qquantlib` is **not installed** as a Python package: the environment
+only provides its dependencies, and the code is used from the folder where the
+repository was downloaded (see [Using the library](#using-the-library)).
+
 ### Requirements
 
 * **Python 3.10 to 3.13**: the versions for which Polypus publishes wheels.
@@ -58,9 +62,9 @@ behaviour for the stochastic algorithms).
   `qiskit` and `qiskit-aer` as its own dependencies. Wheels exist for Linux
   (x86_64, aarch64), macOS on Apple Silicon and Windows (x86_64); on other
   platforms pip builds it from source, which needs Rust 1.85 or newer.
-* **Package dependencies**: `numpy`, `scipy` and `pandas` (installed
-  automatically). Optional extras: `notebooks` (`matplotlib`, `ipykernel`) and
-  `test` (`pytest`).
+* **Other dependencies**: `numpy`, `scipy` and `pandas`; `matplotlib` and
+  `ipykernel` for the notebooks; `pytest` for the tests. All of them are listed
+  in [`requirements.txt`](requirements.txt).
 * **myQLM is not needed**.
 
 ### Tested environment
@@ -78,10 +82,10 @@ All the tests pass and all the notebooks run with:
 | matplotlib | 3.11 |
 | pytest | 9.2 |
 
-### Installation with conda
+### Creating the environment with conda
 
-From the root of this repository, with the provided `environment.yml`
-(Python 3.12 + the package in editable mode with the `notebooks` and `test` extras):
+From the root of this repository, with the provided
+[`environment.yml`](environment.yml) (Python 3.12 + `requirements.txt`):
 
 ```bash
 conda env create -f environment.yml
@@ -93,24 +97,23 @@ or step by step:
 ```bash
 conda create -n polypus-qquantlib python=3.12 pip
 conda activate polypus-qquantlib
-pip install -e ".[notebooks,test]"
+pip install -r requirements.txt
 ```
 
-### Installation with venv
+### Creating the environment with venv
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e ".[notebooks,test]"
+pip install -r requirements.txt
 ```
 
-`pip install -e .` installs only the package and its required dependencies.
+### Jupyter
 
-### Running the notebooks
-
-The `notebooks` extra installs the kernel, not Jupyter itself. Either install
-Jupyter in the same environment (`pip install jupyterlab`) or, if you already
-have Jupyter in another environment, register this one as a kernel:
+`requirements.txt` installs the kernel (`ipykernel`), not Jupyter itself.
+Either install Jupyter in the same environment (`pip install jupyterlab`) or,
+if you already have Jupyter in another environment, register this one as a
+kernel:
 
 ```bash
 python -m ipykernel install --user --name polypus-qquantlib --display-name "Python (polypus-qquantlib)"
@@ -118,10 +121,29 @@ python -m ipykernel install --user --name polypus-qquantlib --display-name "Pyth
 
 and select that kernel when opening the notebooks.
 
-## Quick example
+## Using the library
 
-Load $p(x)$ and $f(x)$ with the direct encoding and estimate
-$\sum_x p(x) f(x)$ with RQAE (which also recovers the sign):
+Python finds `polypus_qquantlib` when the folder that contains it (the root of
+this repository) is in `sys.path`:
+
+* **From the root of the repository** it works directly: Python adds the
+  current folder to `sys.path` (`python`, `python -c ...`, `python -m ...`).
+* **From any other place** (your own scripts or notebooks), add the root of the
+  repository to `sys.path` before importing:
+
+  ```python
+  import sys
+  sys.path.append("/path/to/polypus-qquantlib")   # folder that contains polypus_qquantlib
+  ```
+
+  or set the environment variable `PYTHONPATH=/path/to/polypus-qquantlib`.
+* **The notebooks and the tests** do it by themselves: they look for the folder
+  that contains `polypus_qquantlib` and add it to `sys.path`.
+
+### Quick example
+
+From the root of the repository: load $p(x)$ and $f(x)$ with the direct
+encoding and estimate $\sum_x p(x) f(x)$ with RQAE (which also recovers the sign):
 
 ```python
 import numpy as np
@@ -166,9 +188,12 @@ saved with their outputs. The numbering follows the original notebooks:
 | `22_BayesianQuantumAmplitudeEstimation_polypus` | BAYESQAE |
 
 The first cell of each notebook looks upwards for the folder that contains
-`polypus_qquantlib`, so they also work without installing the package.
+`polypus_qquantlib` and adds it to `sys.path`, so they work from their folder
+(or from any folder inside the repository).
 
 ## Tests
+
+From the root of the repository:
 
 ```bash
 python -m pytest polypus_qquantlib/tests -v

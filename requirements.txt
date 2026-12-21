@@ -1,0 +1,16 @@
+# Python dependencies of polypus_qquantlib (tested with Python 3.12).
+# polypus_qquantlib itself is not installed: run the code from the root of the
+# repository (or add that folder to sys.path, as the notebooks do).
+
+# Required
+polypus-quantum>=0.8.0   # Polypus (imported as "polypus"); installs qiskit and qiskit-aer
+numpy
+scipy
+pandas
+
+# Notebooks
+matplotlib
+ipykernel
+
+# Tests
+pytest
